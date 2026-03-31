@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="content">
+
+  <div class="main">
+
+    <div class="head">
+        <div class="btn_one">
+            <label for="check">
+            <i class="fa-solid fa-bars"></i>
+            </label>
+        </div>
+        <h1 id="heading">Dashboard</h1>
+
+        <div class="right-head">
+          <i class="fa-solid fa-bell"></i>
+          <i class="fa-solid fa-circle-user"></i>
+        </div>
+    </div>
+
+    <div class="valuesContainer">
+        <div class="values" id="income">
+            <h4>Income</h4>
+            <h2>$6200</h2>
+            This month
+        </div>
+        <div class="values" id="expenses">
+            <h4>Expenses</h4> 
+            <h2>$4150</h2>
+            This month
+        </div>
+        <div class="values" id="balance">
+            <h4>Balance</h4>
+            <h2>$2050</h2>
+            Total
+        </div>
+    </div>
+
+
+    <div class="analysisAndTransactions">
+
+      <div class="analysis">
+        <div class="analysis-chart">
+          <h3 class="card-headings">Expenses By Category</h3>
+          <canvas id="expenseChart"></canvas>
+        </div>
+
+        <div class="analysis-chart">
+          <h3 class="card-headings">Monthly Expenses Trend</h3>
+          <canvas id="monthlyChart"></canvas>
+        </div>
+      </div>
+
+      <div class="transaction-form">
+
+      <h3 class="card-headings">Add Transaction</h3>
+
+      <form id="txForm">
+
+        <input 
+          type="text" 
+          id="txDesc" 
+          placeholder="Description" 
+          required 
+        />
+
+        <input 
+          type="number" 
+          id="txAmount" 
+          placeholder="Amount" 
+          required 
+        />
+
+        <select id="txCategory" required>
+          <option value="">Select Category</option>
+          <option value="Income">Income</option>
+          <option value="Food">Food</option>
+          <option value="Rent">Rent</option>
+          <option value="Travel">Travel</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <select id="txType" required>
+          <option value="">Type</option>
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+
+        <button type="submit">Add Transaction</button>
+
+      </form>
+      </div>
+    </div>
+
+
+    
+
+    <div class="transactions">
+
+      <div class="transactions-header">
+        <h3 class="card-headings">Recent Transactions</h3>
+      </div>
+
+      <div class="transactions-list">
+        
+        <div class="transaction-row header">
+          <span class="tx-desc">Description</span>
+          <span class="tx-category">Category</span>
+          <span class="tx-amount">Amount</span>
+        </div>
+
+        <div class="transactions-body"></div>
+
+      </div>
+    </div>
+  </div>
+    
+
+    <div class="sidebar_menu">
+        <div class="logo">
+          <a href="#"><i class="fa-solid fa-indian-rupee-sign"></i> Finance</a>
+        </div>
+
+        <div class="dashboard-close">
+          <label for="check">
+            <i class="fa-solid fa-xmark"></i>
+          </label>
+        </div>
+
+        <div class="menu">
+          <ul>
+            <li>
+              <i class="fa-solid fa-box"></i>
+              <a href="#">Dashboard</a>
+            </li>
+            <li>
+              <i class="fa-solid fa-chart-line"></i>
+              <a href="#">Analytics</a>
+            </li>
+            <li>
+              <i class="fa-solid fa-wallet"></i>
+              <a href="#">My Wallet</a>
+            </li>
+            <li>
+              <i class="fa-solid fa-circle-user"></i>
+              <a href="#">Account</a>
+            </li>
+            <li>
+              <i class="fa-solid fa-gear"></i>
+              <a href="#">Settings</a>
+            </li>
+            
+            <!-- <li>
+              <i class="fa-solid fa-moon"></i>
+              Dark Mode
+            </li> -->
+            
+          </ul>
+        </div>
+    </div>
+
+</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
